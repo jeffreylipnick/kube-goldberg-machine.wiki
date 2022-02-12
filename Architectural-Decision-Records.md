@@ -1,1 +1,8 @@
+# Overview
 A big part of the value of this project is to get my ideas down on paper to help deepen my understanding. I've seen many instances in projects where documentation is lacking and it's hard to understand how and why things are the way they are. My hope is that by documenting decisions around design and application architecture, it helps me grow as a developer and more clearly analyze the decisions and trade-offs that I'm making.
+
+Apparently Github wikis don't let you nest pages so this file is going to turn into a giant monstrosity. I'm not willing to manually update a custom sidebar to accomplish this. I'll break up sections as best I can with headers and sub-headers.
+
+# Repo Design
+## 2/12/22
+Originally, I was thinking of using this repo as a mono-repo to keep the project simple and all the code in one place. As I've thought about this more, I want the code and experiments I'm developing to look more like production software. In general, I believe that having separate repos with clean integration points makes for more maintainable code - especially in a microservices architecture. I'm also looking at using Github Actions for at least some of the CICD and Github Actions are not designed with monorepos in mind. Effectively you'd end up with a bunch of files outside the service directories that need to understand the internals of how to build and test the service, which is not the pattern I want to implement as I want the services to be self-contained.
